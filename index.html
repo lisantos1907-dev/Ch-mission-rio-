@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Chá Missionário - Elisa Santos</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8f6;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background-color: #2e7d32;
+    color: white;
+    padding: 30px 10px;
+}
+
+section {
+    padding: 30px 15px;
+}
+
+.item {
+    background: white;
+    margin: 15px auto;
+    padding: 15px;
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+button {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1b5e20;
+}
+
+.admin {
+    margin-top: 40px;
+    background: #e8f5e9;
+    padding: 15px;
+}
+
+#contador {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Chá Missionário 💚</h1>
+    <h2>Elisa Santos</h2>
+    <p>Missão Equador Guayaquil Oeste 🇪🇨</p>
+    <div id="contador"></div>
+</header>
+
+<section>
+    <h2>Versículo</h2>
+    <p><strong>Josué 1:9</strong></p>
+    <p>"Não to mandei eu? Sê forte e corajosa; não temas, nem te espantes, porque o Senhor teu Deus é contigo por onde quer que andares."</p>
+</section>
+
+<section>
+    <h2>Lista de Itens 💝</h2>
+    <p>Escolha um item para me presentear</p>
+    <div id="lista"></div>
+</section>
+
+<hr>
+
+<button onclick="mostrarAdmin()">Área da Elisa 🔒</button>
+
+<div id="adminArea" class="admin" style="display:none;">
+<h2>Itens Escolhidos</h2>
+<ul id="listaAdmin"></ul>
+</div>
+
+<script>
+
+let dataCTM = new Date("2026-06-10T00:00:00");
+
+function atualizarContador() {
+    let agora = new Date();
+    let diferenca = dataCTM - agora;
+    let dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+
+    document.getElementById("contador").innerText =
+    "Faltam " + dias + " dias para o CTM ✨";
+}
+
+setInterval(atualizarContador, 1000);
+atualizarContador();
+
+let itens = [
+
+{nome: "Vestidos", quantidade: 11, doadores: []},
+{nome: "Blusas", quantidade: 8, doadores: []},
+{nome: "Calças sociais", quantidade: 5, doadores: []},
+{nome: "Cardigan", quantidade: 2, doadores: []},
+
+{nome: "Sapatos de domingo", quantidade: 2, doadores: []},
+{nome: "Sapatos sociais confortáveis", quantidade: 2, doadores: []},
+{nome: "Tênis esportivo", quantidade: 1, doadores: []},
+{nome: "Sandálias para proselitismo", quantidade: 3, doadores: []},
+{nome: "Chinelos para banho", quantidade: 1, doadores: []},
+
+{nome: "Calça casual", quantidade: 3, doadores: []},
+{nome: "Bermuda", quantidade: 1, doadores: []},
+{nome: "Camiseta", quantidade: 3, doadores: []},
+{nome: "Conjunto para atividades", quantidade: 1, doadores: []},
+
+{nome: "Roupas de dormir", quantidade: 3, doadores: []},
+{nome: "Roupão", quantidade: 1, doadores: []},
+
+{nome: "Bolsas do dia a dia", quantidade: 2, doadores: []},
+{nome: "Mochila", quantidade: 1, doadores: []},
+{nome: "Mala grande", quantidade: 1, doadores: []},
+{nome: "Mala pequena", quantidade: 1, doadores: []},
+
+{nome: "Kit de primeiros socorros", quantidade: 1, doadores: []},
+{nome: "Ataduras para bolhas", quantidade: 2, doadores: []},
+{nome: "Termômetro", quantidade: 1, doadores: []},
+
+{nome: "Estojo de costura pequeno", quantidade: 1, doadores: []},
+{nome: "Guarda-chuva resistente", quantidade: 1, doadores: []},
+{nome: "Relógio simples", quantidade: 1, doadores: []},
+{nome: "Óculos de sol", quantidade: 1, doadores: []},
+{nome: "Capa de chuva", quantidade: 1, doadores: []},
+{nome: "Câmera fotográfica simples", quantidade: 1, doadores: []},
+
+{nome: "Toalha de banho", quantidade: 2, doadores: []},
+{nome: "Toalha de mão", quantidade: 1, doadores: []},
+{nome: "Esponjas de banho", quantidade: 2, doadores: []},
+{nome: "Lençóis e fronha", quantidade: 2, doadores: []}
+
+];
+
+function renderizar() {
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    itens.forEach((item, index) => {
+        lista.innerHTML += `
+        <div class="item">
+            <h3>${item.nome}</h3>
+            <p>Preciso de: ${item.quantidade}</p>
+            <button onclick="doar(${index})">Quero dar este 🎁</button>
+        </div>
+        `;
+    });
+}
+
+function doar(index) {
+
+    if(itens[index].quantidade <= 0){
+        alert("Esse item já foi todo escolhido 💕");
+        return;
+    }
+
+    let nomePessoa = prompt("Qual é o seu nome?");
+    
+    if(nomePessoa) {
+        itens[index].quantidade--;
+        itens[index].doadores.push(nomePessoa);
+        renderizar();
+        atualizarAdmin();
+        alert("Obrigadaaa 💖");
+    }
+}
+
+function mostrarAdmin(){
+    let senha = prompt("Digite a senha:");
+
+    if(senha === "elisa2026") {
+        document.getElementById("adminArea").style.display = "block";
+    } else {
+        alert("Senha incorreta");
+    }
+}
+
+function atualizarAdmin(){
+    let listaAdmin = document.getElementById("listaAdmin");
+    listaAdmin.innerHTML = "";
+
+    itens.forEach(item => {
+        item.doadores.forEach(nome => {
+            listaAdmin.innerHTML += `<li>${nome}, 1 ${item.nome}</li>`;
+        });
+    });
+}
+
+renderizar();
+
+</script>
+
+</body>
+</html>
